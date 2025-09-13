@@ -1,0 +1,46 @@
+<div class="dashboard-container">
+
+  <!-- Sidebar fijo -->
+  <aside class="sidebar">
+    <img src="assets/logo.png" alt="Logo" class="sidebar-logo" />
+    <h3 class="usuario">👤 {{ usuario }}</h3>
+
+    <nav class="sidebar-menu">
+      <a routerLink="/dashboard"><mat-icon>dashboard</mat-icon> Inicio</a>
+      <a routerLink="/dashboard/ventas"><mat-icon>shopping_cart</mat-icon> Ventas</a>
+      <a routerLink="/dashboard/clientes"><mat-icon>people</mat-icon> Clientes</a>
+      <a routerLink="/dashboard/guias"><mat-icon>assignment</mat-icon> Guías</a>
+      <a routerLink="/dashboard/proveedores"><mat-icon>local_shipping</mat-icon> Proveedores</a>
+      <a routerLink="/dashboard/inventario"><mat-icon>inventory</mat-icon> Inventario</a>
+      <a routerLink="/dashboard/usuarios"><mat-icon>person</mat-icon> Usuarios</a>
+      <a routerLink="/dashboard/reporteria"><mat-icon>bar_chart</mat-icon> Reportería</a>
+      <a routerLink="/dashboard/configuracion"><mat-icon>settings</mat-icon> Configuración</a>
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">
+      <mat-icon>logout</mat-icon> Cerrar sesión
+    </button>
+  </aside>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+
+    <!-- Botones/cajitas solo si no hay child route -->
+    <div class="modulos-grid" *ngIf="!isChildRoute()">
+      <button class="modulo azul" routerLink="/dashboard/ventas"><mat-icon>shopping_cart</mat-icon> Ventas</button>
+      <button class="modulo morado" routerLink="/dashboard/clientes"><mat-icon>people</mat-icon> Clientes</button>
+      <button class="modulo rosa" routerLink="/dashboard/guias"><mat-icon>assignment</mat-icon> Guías</button>
+      <button class="modulo verde" routerLink="/dashboard/proveedores"><mat-icon>local_shipping</mat-icon> Proveedores</button>
+      <button class="modulo naranja" routerLink="/dashboard/inventario"><mat-icon>inventory</mat-icon> Inventario</button>
+      <button class="modulo violeta" routerLink="/dashboard/usuarios"><mat-icon>person</mat-icon> Usuarios</button>
+      <button class="modulo oscuro" routerLink="/dashboard/reporteria"><mat-icon>bar_chart</mat-icon> Reportería</button>
+      <button class="modulo celeste" routerLink="/dashboard/configuracion"><mat-icon>settings</mat-icon> Configuración</button>
+
+      
+    
+  
+    </div>
+  <!-- Aquí se carga el contenido de cada módulo -->
+    <router-outlet></router-outlet>
+  </main>
+</div>

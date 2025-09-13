@@ -6,5 +6,12 @@ export const routes: Routes = [
   { path: 'nosotros', loadComponent: () => import('./pages/nosotros/nosotros').then(m => m.NosotrosComponent) },
   { path: 'lineas', loadComponent: () => import('./pages/lineas-produccion/lineas-produccion').then(m => m.LineasProduccionComponent) },
   { path: 'contacto', loadComponent: () => import('./pages/contacto/contacto').then(m => m.ContactoComponent) },
-  { path: 'login', loadComponent: () => import('./auth/login/login').then(m => m.LoginComponent) }
+  { path: 'login', loadComponent: () => import('./auth/login/login').then(m => m.LoginComponent) },
+  {
+  path: 'dashboard',
+  loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.DashboardComponent),
+  children: [
+    { path: 'usuarios', loadComponent: () => import('./usuarios/usuarios.component').then(m => m.UsuariosComponent) }
+  ]
+}
 ];

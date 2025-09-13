@@ -1,0 +1,89 @@
+<h2>Gestión de Usuarios</h2>
+
+<div class="acciones-barra">
+  <input type="text" placeholder="Buscar por usuario, email o rol" [(ngModel)]="filtro" class="input-buscar" />
+  <button mat-raised-button color="primary" (click)="abrirModal()">+ Nuevo Registro</button>
+  <button mat-stroked-button color="accent" (click)="generarReportePDF('activos')">📄 Reporte Activos</button>
+  <button mat-stroked-button color="warn" (click)="generarReportePDF('inactivos')">📄 Reporte Inactivos</button>
+</div>
+
+<table class="tabla-usuarios">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Nombre completo</th>
+      <th>Usuario</th>
+      <th>Email</th>
+      <th>Rol</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let u of filtrarUsuarios(); let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ u.primerNombre }} {{ u.segundoNombre }} {{ u.primerApellido }} {{ u.segundoApellido }}</td>
+      <td>{{ u.nombreUsuario }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.rol }}</td>
+      <td>
+        <span [ngClass]="u.estado ? 'activo' : 'inactivo'">{{ u.estado ? 'Activo' : 'Inactivo' }}</span>
+      </td>
+      <td>
+        <button mat-button color="primary" (click)="abrirDetalle(u)">👁 Ver</button>
+        <button mat-button color="accent" (click)="abrirModal(u)">✏️ Editar</button>
+        <button mat-button color="warn" (click)="eliminarUsuario(u)">🗑 Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Modal de Registro/Edición -->
+<div class="modal" *ngIf="mostrarModal">
+  <div class="modal-contenido">
+    <h3>{{ usuarioEditando ? 'Editar Usuario' : 'Nuevo Usuario' }}</h3>
+
+    <div class="formulario">
+      <input placeholder="Primer Nombre" [(ngModel)]="primerNombre" />
+      <input placeholder="Segundo Nombre" [(ngModel)]="segundoNombre" />
+      <input placeholder="Primer Apellido" [(ngModel)]="primerApellido" />
+      <input placeholder="Segundo Apellido" [(ngModel)]="segundoApellido" />
+      <input placeholder="Nombre de Usuario" [(ngModel)]="nombreUsuario" />
+      <input placeholder="Correo Electrónico" [(ngModel)]="email" />
+
+      <div class="campo-password">
+        <input [type]="mostrarPassword ? 'text' : 'password'" placeholder="Contraseña" [(ngModel)]="password" />
+        <input [type]="mostrarPassword ? 'text' : 'password'" placeholder="Confirmar Contraseña" [(ngModel)]="confirmPassword" />
+        <label><input type="checkbox" [(ngModel)]="mostrarPassword" /> Mostrar contraseña</label>
+      </div>
+
+      <select [(ngModel)]="rol">
+        <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+      </select>
+
+      <label>
+        <input type="checkbox" [(ngModel)]="estado" /> Activo
+      </label>
+
+      <div class="acciones-modal">
+        <button mat-raised-button color="primary" (click)="guardarUsuario()">Guardar</button>
+        <button mat-stroked-button color="warn" (click)="cerrarModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Detalle -->
+<div class="modal" *ngIf="mostrarDetalle && usuarioDetalle">
+  <div class="modal-contenido">
+    <h3>Detalle del Usuario</h3>
+    <p><strong>Nombre completo:</strong> {{ usuarioDetalle.primerNombre }} {{ usuarioDetalle.segundoNombre }} {{ usuarioDetalle.primerApellido }} {{ usuarioDetalle.segundoApellido }}</p>
+    <p><strong>Usuario:</strong> {{ usuarioDetalle.nombreUsuario }}</p>
+    <p><strong>Email:</strong> {{ usuarioDetalle.email }}</p>
+    <p><strong>Rol:</strong> {{ usuarioDetalle.rol }}</p>
+    <p><strong>Estado:</strong> {{ usuarioDetalle.estado ? 'Activo' : 'Inactivo' }}</p>
+    <div class="acciones-modal">
+      <button mat-raised-button color="primary" (click)="cerrarDetalle()">Cerrar</button>
+    </div>
+  </div>
+</div>
